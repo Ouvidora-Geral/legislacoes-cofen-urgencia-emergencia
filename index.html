@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Repositório de legislação, resoluções, pareceres e orientações técnicas da Enfermagem.">
+<title>Repositório Normativo da Enfermagem</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">BIBLIOTECA DIGITAL • CONSULTA PÚBLICA</div>
+<h1>Repositório Normativo<br><span>da Enfermagem</span></h1>
+<p>Legislação profissional, atos normativos e documentos técnicos para consulta.</p>
+<div class="actions"><a class="button light" href="https://www.cofen.gov.br/legislacao/" target="_blank" rel="noopener">Portal oficial de legislação do Cofen ↗</a><a class="button outline" href="#catalogo">Consultar acervo</a></div>
+</div></header>
+<main class="wrap">
+<section class="notice"><strong>Importante:</strong> este repositório é uma ferramenta independente de organização e consulta. O texto oficial, sua vigência e eventuais alterações devem ser confirmados no portal do Cofen ou no órgão competente. A inclusão de um ato não significa, por si só, que esteja vigente.</section>
+<section class="stats" id="stats"></section>
+<section class="section" id="catalogo"><div class="section-head"><div><div class="eyebrow dark">ACERVO DOCUMENTAL</div><h2>Encontre um ato normativo</h2><p>Pesquise por número, ano, título ou assunto.</p></div></div>
+<div class="filters"><input id="q" type="search" placeholder="Ex.: 713/2022, ventilação mecânica, Processo de Enfermagem" aria-label="Pesquisar no acervo">
+<select id="cat"><option value="">Todas as categorias</option></select><select id="status"><option value="">Todas as situações</option><option>Vigente</option><option>Referência normativa atual; conferir alterações</option><option>Conferir vigência</option><option>Revogada</option><option>Suspensa judicialmente conforme informação institucional consultada; revalidar</option></select></div>
+<div class="resultline" id="count" aria-live="polite"></div><div id="cards" class="cards"></div>
+</section>
+<section class="section extra"><h2>Fontes oficiais e legislação básica</h2><div class="source-grid">
+<a href="https://www.cofen.gov.br/legislacao/" target="_blank" rel="noopener"><b>Legislação do Cofen</b><span>Resoluções, decisões, pareceres, notas técnicas, portarias e demais atos.</span></a>
+<a href="https://www.planalto.gov.br/ccivil_03/leis/l7498.htm" target="_blank" rel="noopener"><b>Lei nº 7.498/1986</b><span>Lei do Exercício Profissional da Enfermagem.</span></a>
+<a href="https://cofen.gov.br/decreto-n-9440687/" target="_blank" rel="noopener"><b>Decreto nº 94.406/1987</b><span>Regulamenta a Lei do Exercício Profissional.</span></a>
+<a href="https://www.cofen.gov.br/" target="_blank" rel="noopener"><b>Portal institucional do Cofen</b><span>Notícias, orientações e publicações institucionais.</span></a>
+</div></section>
+<section class="section"><h2>Como contribuir com a atualização</h2><p>Para sugerir a inclusão de um ato, correção de link ou atualização de situação normativa, abra uma solicitação na área <em>Issues</em> do repositório GitHub. Toda alteração deve ser conferida na fonte oficial antes da publicação.</p></section>
+</main>
+<footer><div class="wrap"><b>Repositório Normativo da Enfermagem</b><p>Ferramenta independente de curadoria documental. Não substitui a consulta à publicação oficial nem constitui manifestação institucional do Cofen.</p><small>Conteúdo organizado para fins de consulta e educação permanente.</small></div></footer>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
