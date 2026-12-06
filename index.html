@@ -1,34 +1,421 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Repositório de legislação, resoluções, pareceres e orientações técnicas da Enfermagem.">
-<title>Legislações Cofen - Urgência e Emergência</title><link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="hero"><div class="wrap">
-<div class="eyebrow">BIBLIOTECA DIGITAL • CONSULTA PÚBLICA</div>
-<h1>Repositório Normativo<br><span>da Enfermagem</span></h1>
-<div class="eyebrow">@fernandosamu192</div>
-<p>Legislação profissional, atos normativos e documentos técnicos para consulta.</p>
-<div class="actions"><a class="button light" href="https://www.cofen.gov.br/legislacao/" target="_blank" rel="noopener">Portal oficial de legislação do Cofen ↗</a><a class="button outline" href="#catalogo">Consultar acervo</a></div>
-</div></header>
-<main class="wrap">
-<section class="notice"><strong>Importante:</strong> este repositório é uma ferramenta independente de organização e consulta. O texto oficial, sua vigência e eventuais alterações devem ser confirmados no portal do Cofen ou no órgão competente. A inclusão de um ato não significa, por si só, que esteja vigente.</section>
-<section class="stats" id="stats"></section>
-<section class="section" id="catalogo"><div class="section-head"><div><div class="eyebrow dark">ACERVO DOCUMENTAL</div><h2>Encontre um ato normativo</h2><p>Pesquise por número, ano, título ou assunto.</p></div></div>
-<div class="filters"><input id="q" type="search" placeholder="Ex.: 713/2022, ventilação mecânica, Processo de Enfermagem" aria-label="Pesquisar no acervo">
-<select id="cat"><option value="">Todas as categorias</option></select><select id="status"><option value="">Todas as situações</option><option>Vigente</option><option>Referência normativa atual; conferir alterações</option><option>Conferir vigência</option><option>Revogada</option><option>Suspensa judicialmente conforme informação institucional consultada; revalidar</option></select></div>
-<div class="resultline" id="count" aria-live="polite"></div><div id="cards" class="cards"></div>
-</section>
-<section class="section extra"><h2>Fontes oficiais e legislação básica</h2><div class="source-grid">
-<a href="https://www.cofen.gov.br/legislacao/" target="_blank" rel="noopener"><b>Legislação do Cofen</b><span>Resoluções, decisões, pareceres, notas técnicas, portarias e demais atos.</span></a>
-<a href="https://www.planalto.gov.br/ccivil_03/leis/l7498.htm" target="_blank" rel="noopener"><b>Lei nº 7.498/1986</b><span>Lei do Exercício Profissional da Enfermagem.</span></a>
-<a href="https://cofen.gov.br/decreto-n-9440687/" target="_blank" rel="noopener"><b>Decreto nº 94.406/1987</b><span>Regulamenta a Lei do Exercício Profissional.</span></a>
-<a href="https://www.cofen.gov.br/" target="_blank" rel="noopener"><b>Portal institucional do Cofen</b><span>Notícias, orientações e publicações institucionais.</span></a>
-</div></section>
-<section class="section"><h2>Como contribuir com a atualização</h2><p>Para sugerir a inclusão de um ato, correção de link ou atualização de situação normativa, abra uma solicitação na área <em>Issues</em> do repositório GitHub. Toda alteração deve ser conferida na fonte oficial antes da publicação.</p></section>
-</main>
-<footer><div class="wrap"><b>Repositório Normativo da Enfermagem</b><p>Ferramenta independente de curadoria documental, criada por Eduardo Fernando de Souza. Não substitui a consulta à publicação oficial nem constitui manifestação institucional do Cofen.</p><small>Conteúdo organizado para fins de consulta e educação permanente.</small></div></footer>
-<script src="data.js"></script><script src="app.js"></script>
-</body></html>
+
+:root {
+  --navy: #0b1730;
+  --navy-light: #14294b;
+  --blue: #1677b8;
+  --blue-light: #38a8e8;
+  --gold: #d6ad52;
+  --gold-light: #f0d48e;
+  --white: #ffffff;
+  --background: #f3f6fa;
+  --surface: #ffffff;
+  --text: #253247;
+  --muted: #68778c;
+  --border: #dce4ed;
+  --success: #21845b;
+  --shadow: 0 12px 35px rgba(11, 23, 48, .08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  width: min(1160px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* CABEÇALHO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 76px 0 70px;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 85% 20%, rgba(56,168,232,.23), transparent 30%),
+    linear-gradient(125deg, #09152c 0%, #10294b 60%, #123c65 100%);
+  border-bottom: 4px solid var(--gold);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  right: -120px;
+  bottom: -210px;
+  border: 1px solid rgba(214,173,82,.35);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(214,173,82,.04),
+    0 0 0 75px rgba(214,173,82,.03);
+  pointer-events: none;
+}
+
+.hero .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 850px;
+  margin: 20px 0 16px;
+  font-size: clamp(38px, 6vw, 66px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  font-weight: 800;
+}
+
+.hero h1 span {
+  color: var(--blue-light);
+}
+
+.hero p {
+  max-width: 680px;
+  margin: 20px 0 28px;
+  color: #d5e1ef;
+  font-size: 18px;
+}
+
+.hero .eyebrow:last-of-type {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: 1px solid rgba(214,173,82,.45);
+  border-radius: 30px;
+  letter-spacing: 1px;
+}
+
+/* BOTÕES */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button.light {
+  color: var(--navy);
+  background: var(--gold-light);
+  border: 1px solid var(--gold-light);
+}
+
+.button.outline {
+  color: var(--white);
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.55);
+}
+
+.button.outline:hover {
+  color: var(--navy);
+  background: var(--white);
+}
+
+/* CONTEÚDO */
+
+main.wrap {
+  padding-top: 32px;
+  padding-bottom: 45px;
+}
+
+.notice {
+  padding: 20px 23px;
+  background: #fffaf0;
+  border: 1px solid #ead9ae;
+  border-left: 5px solid var(--gold);
+  border-radius: 9px;
+  color: #5e5136;
+  font-size: 14px;
+}
+
+.notice strong {
+  color: var(--navy);
+}
+
+/* INDICADORES */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 28px 0 42px;
+}
+
+.stats > div,
+.stat-card {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  box-shadow: var(--shadow);
+}
+
+/* SEÇÕES */
+
+.section {
+  margin: 42px 0;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 23px;
+}
+
+.eyebrow.dark {
+  color: var(--blue);
+}
+
+.section h2 {
+  margin: 7px 0 8px;
+  color: var(--navy);
+  font-size: clamp(25px, 4vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -.7px;
+}
+
+.section p {
+  color: var(--muted);
+}
+
+/* PESQUISA E FILTROS */
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(240px, 2fr) minmax(180px, 1fr) minmax(180px, 1fr);
+  gap: 12px;
+  padding: 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  box-shadow: var(--shadow);
+}
+
+.filters input,
+.filters select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  color: var(--text);
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.filters input:focus,
+.filters select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(22,119,184,.12);
+  background: var(--white);
+}
+
+.resultline {
+  margin: 17px 2px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* CATÁLOGO */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.cards > * {
+  min-width: 0;
+}
+
+.cards article,
+.cards .card,
+.cards > div {
+  padding: 22px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  box-shadow: 0 5px 20px rgba(11,23,48,.045);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.cards article:hover,
+.cards .card:hover,
+.cards > div:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.cards h3,
+.cards h4 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+.cards a {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.cards a:hover {
+  color: var(--navy);
+  text-decoration: underline;
+}
+
+/* FONTES */
+
+.extra {
+  padding: 30px;
+  background: #eaf0f7;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.source-grid a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 19px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  transition: .2s ease;
+}
+
+.source-grid a:hover {
+  border-color: var(--blue);
+  transform: translateY(-3px);
+}
+
+.source-grid b {
+  color: var(--navy);
+  font-size: 15px;
+}
+
+.source-grid span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* RODAPÉ */
+
+footer {
+  padding: 36px 0;
+  color: #d6e0ed;
+  background: var(--navy);
+  border-top: 4px solid var(--gold);
+}
+
+footer b {
+  color: var(--gold-light);
+  font-size: 17px;
+}
+
+footer p {
+  max-width: 850px;
+  font-size: 13px;
+  color: #c2cede;
+}
+
+footer small {
+  color: #92a3b9;
+  font-size: 12px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 760px) {
+  .hero {
+    padding: 55px 0 48px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .extra {
+    padding: 20px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .button {
+    width: 100%;
+  }
+}
